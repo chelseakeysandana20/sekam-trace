@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Input Pasokan & Riwayat{% endblock %}
+{% block crumb %}Pasokan{% endblock %}
+{% block title_bar %}Input Pasokan & Riwayat{% endblock %}
+{% block content %}
+<section class="flex flex-col gap-gutter-xs">
+  <h1 class="font-headline text-headline-lg">Input Pasokan & Riwayat</h1>
+  <p class="text-body-md text-on-surface-variant max-w-2xl">Catat gabah yang digiling. Estimasi sekam, briket, dan nilai ekonomi dihitung langsung, lalu lot masuk ke riwayat dan dashboard.</p>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+  <article class="lg:col-span-6 bg-surface-container-lowest border border-surface-container rounded-lg shadow-sm p-gutter-xl">
+    <h2 class="font-headline text-headline-md mb-gutter-lg">Form Input Pasokan</h2>
+    <form id="supplyForm" novalidate class="flex flex-col gap-gutter-lg">
+      <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Titik penggilingan<select id="fMill" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md"></select><span id="eMill" class="text-error text-body-sm font-body"></span></label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Tanggal penggilingan<input id="fDate" type="date" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md"><span id="eDate" class="text-error text-body-sm font-body"></span></label>
+        <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Berat gabah digiling (kg)<input id="fGabah" type="number" min="0" step="any" inputmode="decimal" placeholder="Contoh: 2000" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md tabular"><span id="eGabah" class="text-error text-body-sm font-body"></span></label>
+      </div>
+      <fieldset class="flex flex-col gap-gutter-xs"><legend class="text-label-sm font-label mb-gutter-xs">Kondisi sekam</legend>
+        <div class="flex gap-gutter-lg text-body-md"><label class="inline-flex items-center gap-gutter-sm"><input type="radio" name="fKondisi" value="Kering" checked class="text-primary focus:ring-primary">Kering</label><label class="inline-flex items-center gap-gutter-sm"><input type="radio" name="fKondisi" value="Lembap" class="text-primary focus:ring-primary">Lembap</label></div></fieldset>
+      <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Catatan tambahan<textarea id="fNotes" rows="2" maxlength="200" placeholder="Opsional" class="rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md"></textarea></label>
+      <label class="inline-flex items-start gap-gutter-sm text-body-sm"><input id="fRelease" type="checkbox" checked class="mt-0.5 rounded text-primary focus:ring-primary"><span><b class="font-label">Tersedia untuk pembeli</b><br><span class="text-on-surface-variant">Jika dimatikan, lot berstatus Tercatat dan belum bisa dialokasikan.</span></span></label>
+      <button type="submit" id="fSubmit" class="min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-100 disabled:opacity-50">Simpan Pasokan</button>
+    </form>
+  </article>
+
+  <article class="lg:col-span-6 bg-surface-container-lowest border border-surface-container rounded-lg shadow-sm p-gutter-xl">
+    <div class="flex items-center justify-between gap-gutter-sm mb-gutter-lg"><h2 class="font-headline text-headline-md">Pratinjau Hitung Real-time</h2><span id="pvMode"></span></div>
+    <div id="pvBody"></div>
+  </article>
+</section>
+
+<section id="riwayat-pasokan" class="bg-surface-container-lowest border border-surface-container rounded-lg shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+    <h2 class="font-headline text-headline-md">Riwayat Pasokan & Manajemen Lot</h2>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <input id="lotSearch" type="search" placeholder="Cari Lot ID atau penggilingan" aria-label="Cari lot" class="min-h-[40px] w-60 rounded-md border-surface-container-high bg-surface-container-low font-body text-body-sm">
+      <select id="lotStatus" aria-label="Filter status" class="min-h-[40px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-sm"><option value="">Semua status</option>{% for s in ['Tercatat','Tersedia','Dipesan','Diambil','Diterima'] %}<option>{{ s }}</option>{% endfor %}</select>
+      <input id="lotFrom" type="date" aria-label="Dari tanggal" class="min-h-[40px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-sm">
+      <input id="lotTo" type="date" aria-label="Sampai tanggal" class="min-h-[40px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-sm">
+    </div>
+  </div>
+  <div id="lotTable" class="overflow-x-auto"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/supply.js') }}"></script>{% endblock %}

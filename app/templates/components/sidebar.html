@@ -1,0 +1,27 @@
+{% macro nav(href, icon, label, key) %}
+<a href="{{ href }}" {% if active == key %}aria-current="page"{% endif %} class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-label-lg font-label {{ 'bg-emerald-soft text-on-emerald-soft' if active == key else 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }} transition-colors duration-100">
+  <span class="material-symbols-outlined text-[20px]" {% if active == key %}style="font-variation-settings:'FILL' 1"{% endif %}>{{ icon }}</span>{{ label }}
+</a>
+{% endmacro %}
+<aside id="sidebar" aria-label="Navigasi utama" class="fixed inset-y-0 left-0 z-50 w-[264px] -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start lg:h-screen bg-surface-container-lowest border-r border-surface-container p-gutter-lg flex flex-col justify-between transition-transform duration-200">
+  <div class="flex flex-col gap-gutter-xl">
+    <div class="flex items-center justify-between px-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary"><span class="material-symbols-outlined text-[22px]">eco</span></span>
+        <div><div class="font-headline text-title-md leading-tight">SekamTrace</div><div class="text-body-sm text-on-surface-variant leading-tight">Biomass Traceability</div></div>
+      </div>
+      <button id="navCloseBtn" type="button" aria-label="Tutup menu" class="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">close</span></button>
+    </div>
+    <nav class="flex flex-col gap-gutter-xs" aria-label="Menu utama">
+      {{ nav(url_for('pages.dashboard'), 'dashboard', 'Dashboard Agregasi', 'dashboard') }}
+      {{ nav(url_for('pages.supply'), 'add_circle', 'Input Pasokan & Riwayat', 'supply') }}
+      <a href="{{ url_for('pages.dashboard') }}#simulasi-permintaan" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low text-label-lg font-label"><span class="material-symbols-outlined text-[20px]">shopping_basket</span>Simulasi Permintaan</a>
+      <button id="openParamsBtn" type="button" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low text-label-lg font-label text-left"><span class="material-symbols-outlined text-[20px]">tune</span>Parameter Model</button>
+    </nav>
+  </div>
+  <div class="rounded-md bg-amber-soft text-on-amber-soft p-gutter-md flex flex-col gap-gutter-sm">
+    <div class="flex items-center gap-gutter-xs text-label-sm font-label"><span class="material-symbols-outlined text-[16px]">science</span>Mode PoC TKT 3–4</div>
+    <p class="text-body-sm" id="dataModeNote">Parameter placeholder belum diverifikasi lapangan.</p>
+    <button id="resetMockBtn" type="button" hidden class="text-label-sm font-label underline text-left">Reset data demo</button>
+  </div>
+</aside>

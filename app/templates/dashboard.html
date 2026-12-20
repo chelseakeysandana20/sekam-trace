@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Agregasi{% endblock %}
+{% block crumb %}Ringkasan{% endblock %}
+{% block title_bar %}Dashboard Agregasi & Simulasi{% endblock %}
+{% macro card(title, sub='') %}
+<article class="bg-surface-container-lowest border border-surface-container rounded-lg shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+  <header><h2 class="font-headline text-headline-md">{{ title }}</h2>{% if sub %}<p class="text-body-sm text-on-surface-variant mt-0.5">{{ sub }}</p>{% endif %}</header>
+  {{ caller() }}
+</article>
+{% endmacro %}
+{% block content %}
+<section class="flex flex-col gap-gutter-xs">
+  <h1 class="font-headline text-headline-lg">Dashboard Agregasi & Simulasi Permintaan</h1>
+  <p class="text-body-md text-on-surface-variant max-w-2xl">Pantau agregasi pasokan sekam padi, potensi valuasi briket, dan simulasi pencocokan permintaan pembeli dari satu sumber data.</p>
+</section>
+
+<section role="note" class="rounded-lg bg-emerald-soft/60 border border-secondary-container px-gutter-lg py-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+  <p class="flex items-center gap-gutter-md text-body-sm text-on-emerald-soft"><span class="material-symbols-outlined text-[20px]">info</span>Data observasi lapangan dan asumsi literatur dipisahkan secara eksplisit. Angka berlabel Placeholder bukan hasil pengukuran.</p>
+  <div class="flex flex-wrap items-center gap-gutter-lg text-label-sm font-label">
+    <span class="inline-flex items-center gap-gutter-xs"><i class="w-2.5 h-2.5 rounded-full bg-primary"></i>Observasi awal</span>
+    <span class="inline-flex items-center gap-gutter-xs"><i class="w-2.5 h-2.5 rounded-full bg-teal-accent"></i>Asumsi literatur</span>
+    <span class="inline-flex items-center gap-gutter-xs"><i class="w-2.5 h-2.5 rounded-full bg-amber-accent"></i>Placeholder</span>
+  </div>
+</section>
+
+<section id="kpiGrid" aria-label="Ringkasan agregasi" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-gutter-lg items-stretch"></section>
+
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+  <div class="lg:col-span-7">{% call card('Perbandingan Nilai Ekonomi', 'Jual sekam saat ini vs potensi briket per penggilingan.') %}<div class="relative h-[280px]"><canvas id="chEco"></canvas></div><p class="text-body-sm text-on-surface-variant" id="ecoNote"></p>{% endcall %}</div>
+  <div class="lg:col-span-5">{% call card('Distribusi Pasokan Sekam', 'Stok tersedia per penggilingan.') %}<div class="relative h-[200px]"><canvas id="chDist"></canvas></div><div id="millStock" class="flex flex-col gap-gutter-sm"></div>{% endcall %}</div>
+</section>
+
+<section id="simulasi-permintaan" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start scroll-mt-24">
+  <div class="lg:col-span-5">{% call card('Simulasi Permintaan Pembeli', 'Hasil rekomendasi diperbarui otomatis saat Anda mengisi form.') %}
+    <form id="reqForm" novalidate class="flex flex-col gap-gutter-lg">
+      <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Nama usaha pembeli<input id="rqNama" type="text" placeholder="Contoh: Sate Madura Pak Budi" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low focus:ring-primary focus:border-primary font-body text-body-md"><span id="eNama" class="text-error text-body-sm font-body"></span></label>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Jenis usaha<select id="rqJenis" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md"><option>Pedagang sate</option><option>Pedagang ayam bakar</option><option>Produsen briket</option><option>Pabrik bata</option><option>Lainnya</option></select></label>
+        <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Kebutuhan briket (kg)<input id="rqKg" type="number" min="0" step="any" inputmode="decimal" placeholder="150" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md tabular"><span id="eKg" class="text-error text-body-sm font-body"></span></label>
+        <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Tanggal dibutuhkan<input id="rqTgl" type="date" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md"></label>
+        <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Lokasi / wilayah<input id="rqWil" type="text" placeholder="Sidoarjo" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md"></label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs text-label-sm font-label">Sumber pasokan<select id="rqPref" class="min-h-[44px] rounded-md border-surface-container-high bg-surface-container-low font-body text-body-md"><option value="0">Otomatis (FIFO)</option></select></label>
+      <button type="submit" id="rqSubmit" class="min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-100 disabled:opacity-50">Ajukan Permintaan</button>
+    </form>
+  {% endcall %}</div>
+  <div class="lg:col-span-7">{% call card('Rekomendasi Pemasok & Rencana Alokasi', 'Skor: stok 60 + wilayah 25 + jadwal 15 poin.') %}<div id="recoBox"></div>{% endcall %}</div>
+</section>
+
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+  <div class="xl:col-span-9">{% call card('Daftar Permintaan') %}<div id="reqTable" class="overflow-x-auto"></div>{% endcall %}</div>
+  <div class="xl:col-span-3">{% call card('Aktivitas Terbaru') %}<ol id="actFeed" class="flex flex-col gap-gutter-md"></ol>{% endcall %}</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+<header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-surface-container px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+  <div class="flex items-center gap-gutter-md min-w-0">
+    <button id="navOpenBtn" type="button" aria-label="Buka menu" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-md border border-surface-container"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+    <div class="min-w-0"><div class="text-body-sm text-on-surface-variant">SekamTrace / {% block crumb %}{% endblock %}</div><div class="font-headline text-title-md truncate">{% block title_bar %}{% endblock %}</div></div>
+  </div>
+  <div class="flex items-center gap-gutter-md">
+    <div class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md min-h-[40px] rounded-md border border-surface-container text-on-surface-variant text-label-sm font-label"><span class="material-symbols-outlined text-[16px]">calendar_today</span><span id="todayChip"></span></div>
+    {% if active == 'dashboard' %}
+    <a href="{{ url_for('pages.supply') }}" class="inline-flex items-center gap-gutter-sm px-gutter-lg min-h-[40px] rounded-md bg-primary text-on-primary text-label-lg font-label hover:bg-primary-container transition-colors duration-100"><span class="material-symbols-outlined text-[18px]">add</span><span class="hidden sm:inline">Tambah Pasokan</span></a>
+    {% endif %}
+  </div>
+</header>
