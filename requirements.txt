@@ -1,1 +1,16 @@
-Flask>=3.0
+# Web & API
+Flask>=3.0,<4.0
+python-dotenv>=1.0,<2.0
+
+# Database & Migrasi
+SQLAlchemy>=2.0,<3.0
+Flask-SQLAlchemy>=3.1,<4.0
+# Opsional: aktifkan kalau sudah pakai PostgreSQL (lokal TKT 4 bisa SQLite dulu)
+# psycopg[binary]>=3.1,<4.0
+
+# Validasi & Serialisasi
+pydantic>=2.7,<3.0
+
+# Bukti Lot, QR & Laporan
+qrcode[pil]>=7.4,<8.0
+reportlab>=4.1,<5.0

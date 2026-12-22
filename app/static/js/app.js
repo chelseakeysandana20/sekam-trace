@@ -42,9 +42,16 @@ const App = (() => {
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
     document.getElementById('todayChip').textContent = date(todayISO());
     if (DataService.useMock) {
-      document.getElementById('dataModeNote').textContent = 'Semua angka adalah data demonstrasi (mock). Parameter placeholder belum diverifikasi lapangan.';
-      const rb = document.getElementById('resetMockBtn'); rb.hidden = false;
+    const modeNote = document.getElementById('dataModeNote');
+    const rb = document.getElementById('resetMockBtn');
+    if (DataService.useMock && typeof MockBackend !== 'undefined') {
+      modeNote.textContent = 'Semua angka adalah data demonstrasi (mock). Parameter placeholder belum diverifikasi lapangan.';
+      rb.hidden = false;
       rb.onclick = () => { if (confirm('Kembalikan data demo ke kondisi awal?')) { MockBackend.reset(); location.reload(); } };
+    } else {
+      modeNote.textContent = 'Mode API / SQLite (TKT 4). Parameter placeholder belum diverifikasi lapangan.';
+      rb.hidden = true;
+    }  
     }
     document.getElementById('openParamsBtn').onclick = async () => {
       setNav(false);

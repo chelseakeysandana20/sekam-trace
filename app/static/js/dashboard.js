@@ -43,9 +43,15 @@
   }
 
   // ---- Simulasi & rekomendasi ----
+  
   const formData = () => ({ nama: $('rqNama').value, jenis: $('rqJenis').value, kg_briket: $('rqKg').value, tanggal: $('rqTgl').value, wilayah: $('rqWil').value.trim(), pref: +$('rqPref').value });
   async function simulate() {
     const f = formData(), qty = Number(f.kg_briket) || 0;
+    if (qty <= 0) {
+      $('recoBox').innerHTML = '<p class="text-body-sm text-on-surface-variant">Isi kebutuhan briket (&gt; 0 kg) untuk melihat skor dan rencana alokasi.</p>';
+      $('rqSubmit').disabled = false;
+      return;
+    }
     try {
       const r = await DataService.simulateDemand(f);
       const pl = r.plan;

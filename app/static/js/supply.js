@@ -89,7 +89,7 @@
       if (!validate()) return;
       $('fSubmit').disabled = true;
       try {
-        const lot = await DataService.createSupply({ mill_id: +$('fMill').value, date: $('fDate').value, gabah_kg: Number($('fGabah').value), kondisi: document.querySelector('input[name=fKondisi]:checked').value, notes: $('fNotes').value.trim(), release: $('fRelease').checked });
+        const lot = await DataService.createSupply({ mill_id: $('fMill').value, date: $('fDate').value, gabah_kg: Number($('fGabah').value), kondisi: document.querySelector('input[name=fKondisi]:checked').value, notes: $('fNotes').value.trim(), release: $('fRelease').checked });
         toast(`Pasokan tersimpan. Lot ${lot.id} dibuat (${lot.status}).`);
         $('fGabah').value = ''; $('fNotes').value = ''; renderPreview(); await loadLots();
       } catch (err) { toast(err.message, 'bad'); }
